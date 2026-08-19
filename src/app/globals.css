@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --vault-bg: #f7f7f8;
+  --vault-sidebar: #ffffff;
+  --vault-surface: #ffffff;
+  --vault-surface-soft: #f4f4f5;
+  --vault-border: rgba(0, 0, 0, 0.08);
+  --vault-border-hover: rgba(0, 0, 0, 0.14);
+
+  --vault-text: #18181b;
+  --vault-text-secondary: #52525b;
+  --vault-text-muted: #71717a;
+  --vault-text-dim: #a1a1aa;
+
+  --vault-input: #ffffff;
+  --vault-hover: rgba(0, 0, 0, 0.035);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  color-scheme: dark;
+
+  --vault-bg: #09090b;
+  --vault-sidebar: #0c0c0f;
+  --vault-surface: #0f0f12;
+  --vault-surface-soft: #141417;
+  --vault-border: rgba(255, 255, 255, 0.07);
+  --vault-border-hover: rgba(255, 255, 255, 0.14);
+
+  --vault-text: #f4f4f5;
+  --vault-text-secondary: #a1a1aa;
+  --vault-text-muted: #71717a;
+  --vault-text-dim: #52525b;
+
+  --vault-input: #101012;
+  --vault-hover: rgba(255, 255, 255, 0.035);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--vault-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: var(--vault-bg);
+  color: var(--vault-text);
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(127, 127, 127, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #52525b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
 }
